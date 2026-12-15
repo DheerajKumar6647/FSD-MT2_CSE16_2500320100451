@@ -1,23 +1,20 @@
-
 import express from "express";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
 import productRoutes from "./routes/productRoutes.js";
+import cartRoutes from "./routes/cartRoutes.js";
 
 dotenv.config();
 
 const app = express();
 
-// Middleware
 app.use(express.json());
 
-// Database connection
 connectDB();
 
-// Product routes
 app.use("/api/products", productRoutes);
+app.use("/api/cart", cartRoutes);
 
-// Home route
 app.get("/", (req, res) => {
     res.send("E-Commerce API is Running!");
 });
